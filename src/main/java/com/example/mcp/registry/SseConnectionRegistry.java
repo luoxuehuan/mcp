@@ -5,6 +5,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
@@ -36,5 +37,13 @@ public class SseConnectionRegistry {
 
     public SseEmitter getEmitter(String clientId) {
         return emitters.get(clientId);
+    }
+
+    public Set<Map.Entry<String, SseEmitter>> getAllEmitters() {
+        return emitters.entrySet();
+    }
+
+    public int getConnectionCount() {
+        return emitters.size();
     }
 }

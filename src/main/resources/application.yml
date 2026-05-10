@@ -1,2 +1,19 @@
 server:
   port: 8080
+
+spring:
+  application:
+    name: time-mcp-server
+
+mcp:
+  server:
+    name: time-mcp-server
+    version: 1.0.0
+  sse:
+    timeout: 30000
+    heartbeat-interval: 25000
+
+logging:
+  level:
+    root: INFO
+    com.example.mcp: DEBUG
